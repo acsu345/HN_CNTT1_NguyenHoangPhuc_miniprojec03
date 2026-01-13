@@ -81,9 +81,9 @@ end$$
 
 call GetStudentId;
 
-create or replace view View_StudentCountByDept as select d.DeptName, Count(d.DeptID) as TotalStudent
+create or replace view View_StudentCountByDept as select d.DeptName
 from Department d
-where;
+where Count(d.DeptID) as TotalStudent;
 
 Select d.DeptName, Count(d.DeptID) from View_StudentCountByDept
 
